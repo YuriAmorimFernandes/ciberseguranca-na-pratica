@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CiberSegurança na Prática — Recurso Educacional Digital</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animação suave para entrada de cards e feedbacks */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeInSlide 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Cabeçalho e Navegação Principal -->
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Marca / Título -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                    <!-- Ícone de Escudo -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-100 leading-tight">CiberSegurança na Prática</h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Recurso Educacional Digital</p>
+                </div>
+            </div>
+
+            <!-- Abas de Navegação -->
+            <nav class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 w-full sm:w-auto" aria-label="Navegação principal">
+                <button id="tab-quiz" type="button" onclick="switchTab('quiz')"
+                    class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-sm">
+                    Quiz Interativo
+                </button>
+                <button id="tab-guide" type="button" onclick="switchTab('guide')"
+                    class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-slate-100 hover:bg-slate-800/60">
+                    Guia Rápido
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- ========================================================= -->
+        <!-- SEÇÃO 1: QUIZ INTERATIVO                                  -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="space-y-6">
+
+            <!-- 1.1 Tela Inicial do Quiz -->
+            <div id="quiz-start" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold mb-4">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    Ensino Médio e Iniciantes em Tecnologia
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50 tracking-tight mb-3">
+                    Você sabe se proteger no dia a dia digital?
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    O <strong class="text-slate-100">CiberSegurança na Prática</strong> é um recurso interativo criado para ajudar você a reconhecer riscos reais na internet e tomar decisões seguras. Ao longo de <strong class="text-cyan-300">8 situações cotidianas</strong>, você receberá explicações diretas e dicas práticas para aplicar imediatamente.
+                </p>
+
+                <!-- Objetivos Pedagógicos -->
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 sm:p-5 mb-7">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">O que você vai aprender e praticar</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-200">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Identificar tentativas de <strong>phishing</strong> por e-mail</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Criar <strong>senhas seguras</strong> e usar gerenciadores</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Configurar <strong>autenticação em dois fatores (2FA)</strong></span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Evitar golpes de <strong>engenharia social</strong> em mensagens</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Navegar com cuidado em <strong>Wi-Fi público</strong> e downloads</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-0.5 shrink-0">✓</span>
+                            <span>Proteger sua <strong>privacidade</strong> e manter sistemas atualizados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações da Tela Inicial -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button type="button" onclick="startQuiz()"
+                        class="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 text-slate-950 font-bold text-base transition-colors flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/15">
+                        <span>Iniciar Atividade</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="switchTab('guide')"
+                        class="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors text-center">
+                        Consultar Guia Rápido antes
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1.2 Tela de Questão Ativa -->
+            <div id="quiz-active" class="hidden space-y-5 animate-fade-in">
+                <!-- Barra de Progresso e Pontuação -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-sm mb-2.5">
+                        <span id="progress-label" class="font-semibold text-slate-200">Questão 1 de 8</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-cyan-300 font-semibold text-xs sm:text-sm">
+                            Pontuação: <span id="score-live" class="text-slate-50 font-bold">0</span>
+                        </span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 12.5%;"></div>
+                    </div>
+                </div>
+
+                <!-- Card da Questão -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+                    <div class="mb-3">
+                        <span id="question-topic" class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
+                            Tema
+                        </span>
+                    </div>
+
+                    <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-50 leading-snug mb-5">
+                        Texto da questão
+                    </h2>
+
+                    <!-- Container opcional para simulação visual (ex: E-mail de Phishing na Questão 1) -->
+                    <div id="question-visual" class="hidden mb-6"></div>
+
+                    <!-- Lista de Alternativas -->
+                    <div id="options-container" class="space-y-3" role="radiogroup" aria-label="Alternativas da questão">
+                        <!-- Preenchido via JS -->
+                    </div>
+
+                    <!-- Caixa de Feedback Pedagógico -->
+                    <div id="feedback-box" class="hidden mt-6 rounded-xl border p-4 sm:p-5 animate-fade-in">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span id="feedback-icon" class="text-lg"></span>
+                            <h3 id="feedback-title" class="font-bold text-base"></h3>
+                        </div>
+                        <p id="feedback-explanation" class="text-sm text-slate-200 leading-relaxed mb-4"></p>
+
+                        <!-- Dica Prática -->
+                        <div class="bg-slate-950/70 border border-slate-700/80 rounded-xl p-3.5 flex items-start gap-3">
+                            <span class="text-cyan-400 font-bold text-sm shrink-0 mt-0.5">💡 Dica Prática:</span>
+                            <p id="feedback-tip" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="mt-5 flex justify-end">
+                            <button id="btn-next" type="button" onclick="nextQuestion()"
+                                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
+                                <span id="btn-next-text">Próxima Questão</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 Tela de Resultado Final -->
+            <div id="quiz-result" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl animate-fade-in">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <div id="result-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                        Nível
+                    </div>
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-50 mb-2">
+                        Resultado Final
+                    </h2>
+                    <p id="result-message" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6"></p>
+
+                    <!-- Placar -->
+                    <div class="grid grid-cols-2 gap-4 bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Acertos</p>
+                            <p id="result-score" class="text-3xl font-extrabold text-cyan-400">0 / 8</p>
+                        </div>
+                        <div class="border-l border-slate-800">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Aproveitamento</p>
+                            <p id="result-percent" class="text-3xl font-extrabold text-emerald-400">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo por Tema -->
+                <div class="mb-7">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">Resumo por Tema para Revisão</h3>
+                    <div id="result-summary" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Botões Finais -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                    <button type="button" onclick="restartQuiz()"
+                        class="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm sm:text-base transition-colors">
+                        Refazer Quiz
+                    </button>
+                    <button type="button" onclick="switchTab('guide')"
+                        class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm sm:text-base transition-colors">
+                        Revisar no Guia Rápido
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SEÇÃO 2: GUIA RÁPIDO                                      -->
+        <!-- ========================================================= -->
+        <section id="section-guide" class="hidden space-y-6 animate-fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold mb-3">
+                    Material de Consulta
+                </span>
+                <h2 class="text-2xl font-extrabold text-slate-50 mb-2">Guia Rápido de Segurança Digital</h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Cinco regras práticas e diretas para proteger suas contas, seus dispositivos e seus dados pessoais todos os dias.
+                </p>
+            </div>
+
+            <!-- 5 Cards Educativos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Card 1 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <h3 class="font-bold text-base text-slate-100">Como identificar phishing</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Golpistas criam mensagens falsas imitando bancos, lojas ou escolas para roubar senhas e dados.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li>Desconfie de <strong>senso de urgência</strong> ("sua conta será bloqueada hoje").</li>
+                            <li>Verifique o <strong>domínio do remetente</strong> (ex.: <code class="text-rose-300">@banco-alerta.net</code> não é oficial).</li>
+                            <li>Nunca clique no link do e-mail: acesse o site ou aplicativo oficial diretamente.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <h3 class="font-bold text-base text-slate-100">Regra das senhas fortes</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Repetir a mesma senha em vários sites facilita invasões em cadeia caso um serviço vaze dados.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li>Use <strong>pelo menos 12 caracteres</strong>, misturando letras, números e símbolos (ou frases longas).</li>
+                            <li>Evite datas de nascimento, nomes próprios ou sequências como <code class="text-rose-300">123456</code>.</li>
+                            <li>Use um <strong>gerenciador de senhas</strong> confiável para criar e guardar senhas únicas.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <h3 class="font-bold text-base text-slate-100">Ativando o 2FA (Dois Fatores)</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            A autenticação em dois fatores exige uma segunda confirmação além da senha, bloqueando acessos indevidos.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li>Ative o 2FA no seu e-mail principal, redes sociais, WhatsApp e bancos.</li>
+                            <li>Prefira <strong>aplicativos autenticadores</strong> ou chaves físicas em vez de SMS.</li>
+                            <li><strong>Nunca compartilhe</strong> códigos de verificação recebidos com ninguém.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-700 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <h3 class="font-bold text-base text-slate-100">Cuidados em redes públicas</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            Redes Wi-Fi abertas de praças, cafés ou shoppings podem ser monitoradas por invasores.
+                        </p>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li>Evite acessar bancos, fazer compras ou digitar senhas importantes em Wi-Fi público.</li>
+                            <li>Se precisar de acesso seguro fora de casa, prefira os <strong>dados móveis (4G/5G)</strong> ou uma VPN confiável.</li>
+                            <li>Desative a conexão automática a redes abertas no celular e notebook.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card 5 (Largura total no desktop para fechamento equilibrado) -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:col-span-2 hover:border-slate-700 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                        <h3 class="font-bold text-base text-slate-100">Proteção de dados pessoais (LGPD) e atualizações</h3>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                        Seus dados pessoais (CPF, endereço, fotos, histórico) têm valor e são protegidos pela Lei Geral de Proteção de Dados (LGPD).
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-300">
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li>Forneça apenas os dados realmente necessários em cadastros e formulários.</li>
+                            <li>Revise as configurações de privacidade das suas redes sociais regularmente.</li>
+                        </ul>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li>Mantenha o sistema operacional e aplicativos sempre <strong>atualizados</strong> para corrigir falhas.</li>
+                            <li>Evite baixar programas piratas ou abrir anexos de remetentes desconhecidos.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Chamada para voltar ao Quiz -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-slate-300 text-center sm:text-left">
+                    Pronto para testar o que você revisou?
+                </p>
+                <button type="button" onclick="switchTab('quiz')"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
+                    Ir para o Quiz Interativo
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500 px-4">
+        <p>CiberSegurança na Prática • Recurso Educacional Digital desenvolvido para educação em segurança da informação.</p>
+    </footer>
+
+    <!-- Lógica da Aplicação -->
+    <script>
+        // Banco de questões do Quiz Interativo (8 situações reais)
+        const questions = [
+            {
+                topic: "Phishing por E-mail",
+                text: "Você recebeu o e-mail abaixo na sua caixa de entrada. Qual é a atitude mais segura diante dessa mensagem?",
+                visualHTML: `
+                    <div class="bg-slate-950 border border-slate-700 rounded-xl overflow-hidden text-left shadow-inner">
+                        <div class="bg-slate-800/80 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs text-slate-300">
+                            <span class="font-semibold text-slate-200">Caixa de Entrada • Mensagem Recebida</span>
+                            <span class="text-rose-400 font-semibold">⚠ Atenção aos detalhes</span>
+                        </div>
+                        <div class="p-4 space-y-2 text-xs sm:text-sm">
+                            <p><span class="text-slate-400 font-medium">De:</span> <span class="text-slate-100">Central de Segurança &lt;<span class="text-rose-300 font-mono">suporte@banco-seguro-alerta.com.br</span>&gt;</span></p>
+                            <p><span class="text-slate-400 font-medium">Assunto:</span> <span class="text-amber-300 font-bold">URGENTE: Sua conta será bloqueada em 2 horas!</span></p>
+                            <hr class="border-slate-800 my-2">
+                            <p class="text-slate-300 leading-relaxed">
+                                Prezado cliente, detectamos uma movimentação incomum. Para evitar o bloqueio imediato do seu acesso, confirme sua senha e dados do cartão agora mesmo pelo link abaixo:
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-400 font-mono text-xs break-all">
+                                    http://atualizar-cadastro-banco.net/login
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    "Clicar no link rapidamente para não perder o acesso à conta.",
+                    "Responder o e-mail perguntando se a mensagem é verdadeira.",
+                    "Não clicar no link, apagar ou denunciar como phishing e verificar a conta apenas pelo aplicativo oficial do banco.",
+                    "Encaminhar o e-mail para amigos perguntando se eles também receberam."
+                ],
+                correctIndex: 2,
+                explanation: "Esse e-mail apresenta sinais clássicos de phishing: senso de urgência exagerado ('em 2 horas'), domínio do remetente que não pertence ao banco oficial e um link suspeito sem HTTPS pedindo senha e dados do cartão.",
+                tip: "Sempre verifique o endereço depois do '@' e nunca clique em links de mensagens alarmistas. Abra você mesmo o aplicativo oficial da instituição."
+            },
+            {
+                topic: "Senhas Seguras",
+                text: "Ao criar contas em diferentes sites e aplicativos (e-mail, redes sociais, plataforma escolar), qual é a prática mais segura para gerenciar suas senhas?",
+                options: [
+                    "Usar a mesma senha forte em todos os sites para não esquecer.",
+                    "Usar a data de nascimento combinada com o próprio nome.",
+                    "Criar senhas longas e únicas para cada serviço, utilizando um gerenciador de senhas confiável.",
+                    "Anotar todas as senhas em um bloco de notas sem proteção no celular."
+                ],
+                correctIndex: 2,
+                explanation: "Se você repete a mesma senha e um único site sofre vazamento de dados, invasores podem testar essa mesma combinação no seu e-mail e redes sociais. Senhas longas e únicas protegem cada conta de forma independente.",
+                tip: "Um gerenciador de senhas guarda tudo de forma criptografada; assim, você só precisa memorizar uma única senha mestra bem forte."
+            },
+            {
+                topic: "Autenticação em Dois Fatores (2FA)",
+                text: "Você quer ativar a Autenticação em Dois Fatores (2FA) na sua conta principal de e-mail. Qual opção oferece o maior nível de proteção contra invasões?",
+                options: [
+                    "Usar um aplicativo autenticador (como Google Authenticator ou Authy) ou chave de segurança física.",
+                    "Receber o código apenas por SMS, pois mensagens de texto não podem ser interceptadas.",
+                    "Usar apenas uma pergunta secreta simples, como o nome do seu animal de estimação.",
+                    "Não ativar o 2FA, pois uma senha de 8 dígitos já é suficiente."
+                ],
+                correctIndex: 0,
+                explanation: "Aplicativos autenticadores geram códigos temporários diretamente no seu dispositivo sem depender da operadora de celular. Já o SMS pode ser vulnerável a golpes como a clonagem de chip (SIM Swap).",
+                tip: "Ative o 2FA por aplicativo autenticador primeiro no seu e-mail principal, pois ele é usado para recuperar senhas de quase todas as outras contas."
+            },
+            {
+                topic: "Engenharia Social em Mensagens",
+                text: "Um número desconhecido envia mensagem no WhatsApp dizendo ser do suporte de uma promoção e pede que você informe o código de 6 dígitos que acabou de chegar no seu SMS para 'confirmar o prêmio'. O que você deve fazer?",
+                options: [
+                    "Enviar o código, pois se trata apenas de uma confirmação simples.",
+                    "Não informar o código, bloquear o contato e denunciar a tentativa de golpe.",
+                    "Pedir o CPF da pessoa antes de enviar o código.",
+                    "Enviar o código e depois apagar a mensagem para ambos."
+                ],
+                correctIndex: 1,
+                explanation: "Isso é engenharia social para sequestrar sua conta do WhatsApp ou outro serviço. O código de 6 dígitos recebido por SMS serve para autorizar o login da sua conta em outro aparelho.",
+                tip: "Nenhum suporte legítimo, banco ou amigo precisa do código de verificação que chega no seu celular. Esse código é pessoal e intransferível."
+            },
+            {
+                topic: "Redes Wi-Fi Públicas",
+                text: "Você está em uma praça de alimentação usando o Wi-Fi público gratuito ('WiFi_Shopping_Gratis') e precisa pagar um boleto no aplicativo do banco. Qual é a escolha mais segura?",
+                options: [
+                    "Fazer o pagamento normalmente, pois o Wi-Fi tem nome conhecido.",
+                    "Desconectar do Wi-Fi público e usar a rede de dados móveis (4G/5G) do celular para acessar o banco.",
+                    "Usar o Wi-Fi público apenas se não houver muitas pessoas por perto.",
+                    "Pedir a senha do Wi-Fi para o atendente e salvar a senha do banco no navegador."
+                ],
+                correctIndex: 1,
+                explanation: "Redes Wi-Fi públicas podem ser monitoradas ou falsificadas por invasores na mesma rede para interceptar dados. A rede de dados móveis (4G/5G) oferece uma conexão muito mais segura para transações sensíveis.",
+                tip: "Deixe o Wi-Fi público apenas para navegações simples que não envolvam senhas, bancos ou dados pessoais. Para o resto, use 4G/5G ou uma VPN confiável."
+            },
+            {
+                topic: "Downloads e Malware",
+                text: "Para fazer um trabalho escolar, você encontra um site oferecendo gratuitamente a versão 'pirata/ativada' de um editor de vídeo pago, pedindo para desativar o antivírus antes de instalar. Qual é o risco dessa ação?",
+                options: [
+                    "Nenhum risco, pois desativar o antivírus é um procedimento normal em qualquer instalação.",
+                    "O computador pode apenas ficar um pouco mais lento, sem comprometer arquivos.",
+                    "Alto risco de instalar malware ou ransomware, que podem roubar senhas ou sequestrar seus arquivos.",
+                    "O único risco é o programa não abrir corretamente."
+                ],
+                correctIndex: 2,
+                explanation: "Softwares piratas frequentemente escondem códigos maliciosos (trojans, spyware ou ransomware). Pedir para desativar o antivírus é um sinal claro de que o arquivo contém ameaças que seriam bloqueadas.",
+                tip: "Prefira sempre baixar programas de sites oficiais ou lojas verificadas. Existem ótimas alternativas gratuitas e seguras (software livre) para quase todo tipo de ferramenta."
+            },
+            {
+                topic: "Privacidade e LGPD",
+                text: "Um site de teste de personalidade nas redes sociais pede seu nome completo, CPF, data de nascimento, e-mail e acesso à sua lista de contatos para mostrar o resultado. Pensando em privacidade e na LGPD, o que fazer?",
+                options: [
+                    "Preencher tudo corretamente para ter um resultado mais preciso.",
+                    "Recusar e fechar o site, pois a coleta de dados é excessiva e desnecessária para a finalidade do teste.",
+                    "Informar apenas o CPF e o e-mail, que são dados básicos.",
+                    "Compartilhar o link com colegas para ver se o site é confiável."
+                ],
+                correctIndex: 1,
+                explanation: "Um dos princípios da Lei Geral de Proteção de Dados (LGPD) é a necessidade: um serviço só deve coletar os dados estritamente necessários para funcionar. Pedir CPF em um teste simples é sinal de coleta abusiva ou golpe.",
+                tip: "Antes de preencher qualquer cadastro, pergunte a si mesmo: 'Esse serviço realmente precisa dessa informação para funcionar?' Se não precisa, não forneça."
+            },
+            {
+                topic: "Atualizações de Sistema",
+                text: "Seu celular e seu computador exibem frequentemente avisos de atualização do sistema operacional e dos aplicativos. Por que é importante realizar essas atualizações?",
+                options: [
+                    "Apenas para mudar o visual dos ícones e adicionar novos emojis.",
+                    "Porque atualizações corrigem falhas de segurança conhecidas que invasores podem explorar.",
+                    "Não é importante; o melhor é adiar sempre para economizar espaço.",
+                    "Apenas computadores antigos precisam de atualização; celulares modernos já vêm totalmente protegidos."
+                ],
+                correctIndex: 1,
+                explanation: "Além de novos recursos, as atualizações de software trazem correções críticas de vulnerabilidades. Manter sistemas desatualizados deixa portas abertas para ataques automatizados.",
+                tip: "Ative as atualizações automáticas do sistema operacional, navegador e aplicativos sempre que possível, e reinicie o aparelho quando solicitado."
+            }
+        ];
+
+        // Estado do Quiz
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let userResults = []; // Armazena { topic, correct }
+
+        // Alternância entre abas ('quiz' e 'guide')
+        function switchTab(tabName) {
+            const secQuiz = document.getElementById('section-quiz');
+            const secGuide = document.getElementById('section-guide');
+            const tabQuiz = document.getElementById('tab-quiz');
+            const tabGuide = document.getElementById('tab-guide');
+
+            const activeClasses = ['bg-cyan-500', 'text-slate-950', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-300', 'hover:text-slate-100', 'hover:bg-slate-800/60'];
+
+            if (tabName === 'quiz') {
+                secQuiz.classList.remove('hidden');
+                secGuide.classList.add('hidden');
+                tabQuiz.classList.add(...activeClasses);
+                tabQuiz.classList.remove(...inactiveClasses);
+                tabGuide.classList.remove(...activeClasses);
+                tabGuide.classList.add(...inactiveClasses);
+            } else {
+                secGuide.classList.remove('hidden');
+                secQuiz.classList.add('hidden');
+                tabGuide.classList.add(...activeClasses);
+                tabGuide.classList.remove(...inactiveClasses);
+                tabQuiz.classList.remove(...activeClasses);
+                tabQuiz.classList.add(...inactiveClasses);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Iniciar Quiz
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            userResults = [];
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Renderizar a questão atual
+        function renderQuestion() {
+            answered = false;
+            const q = questions[currentIndex];
+            const total = questions.length;
+
+            // Atualizar progresso e placar
+            document.getElementById('progress-label').textContent = `Questão ${currentIndex + 1} de ${total}`;
+            document.getElementById('score-live').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            // Tema e enunciado
+            document.getElementById('question-topic').textContent = q.topic;
+            document.getElementById('question-text').textContent = q.text;
+
+            // Visual opcional (card de phishing na questão 1)
+            const visualEl = document.getElementById('question-visual');
+            if (q.visualHTML) {
+                visualEl.innerHTML = q.visualHTML;
+                visualEl.classList.remove('hidden');
+            } else {
+                visualEl.innerHTML = '';
+                visualEl.classList.add('hidden');
+            }
+
+            // Ocultar feedback anterior
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // Renderizar alternativas
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.index = idx;
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-700/80 bg-slate-950/60 hover:bg-slate-800/80 hover:border-cyan-500/50 transition-all duration-150 flex items-start gap-3.5 group focus:outline-none focus:ring-2 focus:ring-cyan-500/50";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 group-hover:text-cyan-300 group-hover:border-cyan-500/40 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-200 leading-snug">${optText}</span>
+                `;
+                btn.addEventListener('click', () => selectOption(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Processar resposta selecionada
+        function selectOption(selectedIdx) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentIndex];
+            const isCorrect = selectedIdx === q.correctIndex;
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-live').textContent = score;
+            }
+
+            userResults.push({
+                topic: q.topic,
+                correct: isCorrect
+            });
+
+            // Estilizar e desabilitar botões de alternativa
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800/80', 'hover:border-cyan-500/50');
+                btn.classList.add('cursor-default');
+
+                const badge = btn.querySelector('span:first-child');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('border-slate-700/80', 'bg-slate-950/60');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+                    badge.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+                    badge.classList.add('bg-emerald-500', 'border-emerald-400', 'text-slate-950');
+                    badge.textContent = '✓';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-700/80', 'bg-slate-950/60');
+                    btn.classList.add('border-rose-500', 'bg-rose-500/15');
+                    badge.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+                    badge.classList.add('bg-rose-500', 'border-rose-400', 'text-slate-950');
+                    badge.textContent = '✕';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Exibir caixa de feedback pedagógico
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+
+            feedbackBox.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'border-rose-500/40', 'bg-rose-500/10');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+                feedbackIcon.textContent = '✅';
+                feedbackTitle.textContent = 'Resposta Correta!';
+                feedbackTitle.className = 'font-bold text-base text-emerald-300';
+            } else {
+                feedbackBox.classList.add('border-rose-500/40', 'bg-rose-500/10');
+                feedbackIcon.textContent = '⚠️';
+                feedbackTitle.textContent = 'Quase lá! Veja o porquê:';
+                feedbackTitle.className = 'font-bold text-base text-rose-300';
+            }
+
+            document.getElementById('feedback-explanation').textContent = q.explanation;
+            document.getElementById('feedback-tip').textContent = q.tip;
+
+            // Ajustar texto do botão avançar
+            const nextBtnText = document.getElementById('btn-next-text');
+            nextBtnText.textContent = currentIndex === questions.length - 1 ? 'Ver Resultado Final' : 'Próxima Questão';
+        }
+
+        // Avançar para próxima questão ou mostrar resultado
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResult();
+            }
+        }
+
+        // Exibir tela de resultado final
+        function showResult() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.classList.remove('hidden');
+
+            const total = questions.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('result-score').textContent = `${score} / ${total}`;
+            document.getElementById('result-percent').textContent = `${percent}%`;
+
+            // Definir classificação do nível
+            const badge = document.getElementById('result-badge');
+            const title = document.getElementById('result-title');
+            const message = document.getElementById('result-message');
+
+            badge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-4';
+
+            if (percent >= 80) {
+                badge.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/40', 'text-emerald-300');
+                badge.textContent = '🛡️ Nível: Guardião Digital';
+                title.textContent = 'Excelente desempenho!';
+                message.textContent = 'Você demonstrou ótimo domínio das boas práticas de segurança digital e sabe como se proteger das principais ameaças do dia a dia.';
+            } else if (percent >= 50) {
+                badge.classList.add('bg-cyan-500/15', 'border', 'border-cyan-500/40', 'text-cyan-300');
+                badge.textContent = '📘 Nível: Usuário Consciente';
+                title.textContent = 'Bom trabalho!';
+                message.textContent = 'Você já conhece cuidados importantes na internet, mas ainda vale revisar os temas marcados abaixo no Guia Rápido para ficar ainda mais seguro.';
+            } else {
+                badge.classList.add('bg-amber-500/15', 'border', 'border-amber-500/40', 'text-amber-300');
+                badge.textContent = '🚀 Nível: Em Treinamento';
+                title.textContent = 'Ótimo começo!';
+                message.textContent = 'A segurança digital se aprende na prática. Consulte o Guia Rápido, revise os pontos de atenção abaixo e refaça o quiz para fixar o conteúdo.';
+            }
+
+            // Montar resumo por tema
+            const summaryContainer = document.getElementById('result-summary');
+            summaryContainer.innerHTML = '';
+
+            userResults.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-xl border flex items-center justify-between gap-3 ${
+                    item.correct
+                        ? 'bg-emerald-500/10 border-emerald-500/30'
+                        : 'bg-rose-500/10 border-rose-500/30'
+                }`;
+                div.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xs font-bold text-slate-400 shrink-0">${idx + 1}.</span>
+                        <span class="text-sm font-medium text-slate-100 truncate">${item.topic}</span>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 ${
+                        item.correct
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-rose-500/20 text-rose-300'
+                    }">
+                        ${item.correct ? 'Acertou' : 'Revisar'}
+                    </span>
+                `;
+                summaryContainer.appendChild(div);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Refazer Quiz
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
